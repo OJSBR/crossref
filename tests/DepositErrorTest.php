@@ -40,7 +40,9 @@ class DepositErrorTest extends PKPTestCase
         if (Config::getVar('general', 'sandbox', false)) {
             $this->markTestSkipped('The installation is in sandbox mode: no deposit is attempted.');
         }
-        Registry::set(self::MOCKED_GUZZLE_CLIENT_NAME, new Client(['handler' => HandlerStack::create(new MockHandler([$answer]))]));
+        // A variable: Registry::set() takes the value by reference on OMP 3.4.
+        $client = new Client(['handler' => HandlerStack::create(new MockHandler([$answer]))]);
+        Registry::set(self::MOCKED_GUZZLE_CLIENT_NAME, $client);
 
         $plugin = new class () extends CrossrefExportPlugin {
             public array $saved = [];
