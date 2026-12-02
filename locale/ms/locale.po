@@ -107,3 +107,11 @@ msgstr "Harap perhatikan bahawa kata laluan akan disimpan sebagai teks biasa, ia
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Pengujian"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Mod ujian diaktifkan. Pastikan kelayakan API ujian Crossref anda betul, atau nyahaktifkan mod ujian, kemudian cuba lagi."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Pastikan kelayakan Crossref anda betul, kemudian cuba lagi."

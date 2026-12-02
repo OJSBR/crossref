@@ -107,3 +107,11 @@ msgstr "Obratite pažnju da će lozinka biti sačuvana kao običan tekst tj. ne�
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Testiranje"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Režim testiranja je uključen. Proverite da li su podaci za prijavu na Crossref test API ispravni ili isključite režim testiranja i pokušajte ponovo."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Proverite da li su podaci za prijavu na Crossref ispravni i pokušajte ponovo."

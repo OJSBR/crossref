@@ -107,3 +107,11 @@ msgstr "パスワードはプレーンテキストとして保存される、つ
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "テスト"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "テストモードが有効です。Crossref テスト API の認証情報が正しいか確認するか、テストモードを無効にしてから、もう一度お試しください。"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Crossref の認証情報が正しいか確認して、もう一度お試しください。"

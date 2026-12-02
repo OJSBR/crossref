@@ -29,6 +29,7 @@ use APP\submission\Submission;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Exception\TransferException;
 use PKP\config\Config;
 use PKP\context\Context;
 use PKP\db\DAORegistry;
@@ -46,6 +47,7 @@ class CrossrefExportPlugin extends ImportExportPlugin
     public const CROSSREF_STATUS_FAILED = 'failed';
     public const CROSSREF_API_DEPOSIT_OK = 200;
     public const CROSSREF_API_DEPOSIT_ERROR_FROM_CROSSREF = 403;
+    public const CROSSREF_API_DEPOSIT_ERROR_UNAUTHORIZED = 401;
     public const CROSSREF_API_URL = 'https://api.crossref.org/v2/deposits';
     public const CROSSREF_API_URL_DEV = 'https://test.crossref.org/v2/deposits';
     public const CROSSREF_API_STATUS_URL = 'https://doi.crossref.org/servlet/submissionDownload';
@@ -67,6 +69,18 @@ class CrossrefExportPlugin extends ImportExportPlugin
             }
         }
         return $success;
+    }
+
+    /**
+     * The deposits are made from the DOIs page: the entry in Tools > Import/Export leads there
+     * instead of to an empty page.
+     *
+     * @param array $args
+     * @param \PKP\core\PKPRequest $request
+     */
+    public function display($args, $request)
+    {
+        $request->redirect(null, 'dois');
     }
 
     /**
@@ -289,37 +303,50 @@ class CrossrefExportPlugin extends ImportExportPlugin
                     ]
                 ]
             );
-        } catch (RequestException $e) {
+        } catch (TransferException $e) {
+            // Any failure of the request, also one without an answer (DNS, timeout, connection),
+            // as PKP's Crossref plugin: the DOIs never stay "Submitted".
             $returnMessage = $e->getMessage();
-            if ($e->hasResponse()) {
-                $eResponseBody = $e->getResponse()->getBody();
+            if ($e instanceof RequestException && $e->hasResponse()) {
+                $eResponseBody = (string) $e->getResponse()->getBody();
                 $eStatusCode = $e->getResponse()->getStatusCode();
+                $reason = ' (' . $eStatusCode . ' ' . $e->getResponse()->getReasonPhrase() . ')';
                 if ($eStatusCode == static::CROSSREF_API_DEPOSIT_ERROR_FROM_CROSSREF) {
                     $xmlDoc = new \DOMDocument('1.0', 'utf-8');
-                    $xmlDoc->loadXML($eResponseBody);
-                    $batchIdNode = $xmlDoc->getElementsByTagName('batch_id')->item(0);
-                    $msg = $xmlDoc->getElementsByTagName('msg')->item(0)->nodeValue;
-                    $msgSave = $msg . PHP_EOL . $eResponseBody;
-                    $status = Doi::STATUS_ERROR;
-                    $this->updateDepositStatus($context, $objects, $status, $batchIdNode->nodeValue, $msgSave);
-                    $returnMessage = $msg . ' (' . $eStatusCode . ' ' . $e->getResponse()->getReasonPhrase() . ')';
+                    $msg = @$xmlDoc->loadXML($eResponseBody) ? (string) $xmlDoc->getElementsByTagName('msg')->item(0)?->nodeValue : '';
+                    $batchId = $msg !== '' ? $xmlDoc->getElementsByTagName('batch_id')->item(0)?->nodeValue : null;
+                    $msg = $msg !== '' ? $msg : $eResponseBody;
+                    $this->updateDepositStatus($context, $objects, Doi::STATUS_ERROR, $batchId, $msg . PHP_EOL . $eResponseBody);
+                    $returnMessage = $msg . $reason;
+                } elseif ($eStatusCode == static::CROSSREF_API_DEPOSIT_ERROR_UNAUTHORIZED) {
+                    $returnMessage = __($this->isTestMode($context)
+                        ? 'plugins.importexport.crossref.settings.form.testModeActive'
+                        : 'plugins.importexport.crossref.export.error.unauthorized') . $reason;
+                    $this->updateDepositStatus($context, $objects, Doi::STATUS_ERROR, null, $returnMessage);
                 } else {
-                    $returnMessage = $eResponseBody . ' (' . $eStatusCode . ' ' . $e->getResponse()->getReasonPhrase() . ')';
+                    $returnMessage = $eResponseBody . $reason;
                     $this->updateDepositStatus($context, $objects, Doi::STATUS_ERROR, null, $returnMessage);
                 }
+            } else {
+                $this->updateDepositStatus($context, $objects, Doi::STATUS_ERROR, null, $returnMessage);
             }
             return [['plugins.importexport.common.register.error.mdsError', $returnMessage]];
         }
 
         // Get DOMDocument from the response XML string
+        $responseBody = (string) $response->getBody();
         $xmlDoc = new \DOMDocument('1.0', 'utf-8');
-        $xmlDoc->loadXML($response->getBody());
-        $batchIdNode = $xmlDoc->getElementsByTagName('batch_id')->item(0);
-        $submissionIdNode = $xmlDoc->getElementsByTagName('submission_id')->item(0);
+        $batchIdNode = @$xmlDoc->loadXML($responseBody) ? $xmlDoc->getElementsByTagName('batch_id')->item(0) : null;
+        $submissionIdNode = $batchIdNode ? $xmlDoc->getElementsByTagName('submission_id')->item(0) : null;
+        $failureCountNode = $batchIdNode ? $xmlDoc->getElementsByTagName('failure_count')->item(0) : null;
+        if (!$submissionIdNode || !$failureCountNode) {
+            // An answer this plugin cannot read: an error, never a registration.
+            $this->updateDepositStatus($context, $objects, Doi::STATUS_ERROR, $batchIdNode?->nodeValue, $responseBody);
+            return [['plugins.importexport.common.register.error.mdsError', $responseBody]];
+        }
         $successMessage = __('plugins.generic.crossref.successMessage', ['submissionId' => $submissionIdNode->nodeValue]);
 
         // Get the DOI deposit status
-        $failureCountNode = $xmlDoc->getElementsByTagName('failure_count')->item(0);
         $failureCount = (int) $failureCountNode->nodeValue;
         if ($failureCount > 0) {
             $status = Doi::STATUS_ERROR;
@@ -331,7 +358,7 @@ class CrossrefExportPlugin extends ImportExportPlugin
 
             // If there were some warnings, display them
             $warningCountNode = $xmlDoc->getElementsByTagName('warning_count')->item(0);
-            $warningCount = (int) $warningCountNode->nodeValue;
+            $warningCount = (int) $warningCountNode?->nodeValue;
             if ($warningCount > 0) {
                 $result = [['plugins.importexport.crossref.register.success.warning', htmlspecialchars($response->getBody())]];
             }

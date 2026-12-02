@@ -107,3 +107,11 @@ msgstr "Upozornění: heslo bude uloženo jako prostý text, nebude tedy zašifr
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Testování"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Testovací režim je zapnutý. Zkontrolujte, zda jsou přihlašovací údaje k testovacímu API Crossref správné, nebo testovací režim vypněte, a zkuste to znovu."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Zkontrolujte, zda jsou přihlašovací údaje ke Crossref správné, a zkuste to znovu."

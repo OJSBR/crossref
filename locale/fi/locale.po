@@ -107,3 +107,11 @@ msgstr "Huomaathan, että salasana tallennetaan pelkkänä tekstinä, eli ei sal
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Testaus"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Testitila on käytössä. Tarkista, että Crossrefin testirajapinnan tunnukset ovat oikein, tai poista testitila käytöstä, ja yritä uudelleen."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Tarkista, että Crossref-tunnuksesi ovat oikein, ja yritä uudelleen."

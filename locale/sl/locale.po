@@ -107,3 +107,11 @@ msgstr "Prosimo, da se zavedate, da bo geslo shranjeno v prostem besedilu, torej
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Testiranje"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Testni način je vklopljen. Preverite, ali so poverilnice za testni API Crossref pravilne, ali izklopite testni način, in poskusite znova."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Preverite, ali so poverilnice Crossref pravilne, in poskusite znova."

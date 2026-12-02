@@ -107,3 +107,11 @@ msgstr "Обратите внимание, что пароль будет сох
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Тестирование"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Включён тестовый режим. Проверьте правильность учётных данных тестового API Crossref или отключите тестовый режим и повторите попытку."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Проверьте правильность учётных данных Crossref и повторите попытку."

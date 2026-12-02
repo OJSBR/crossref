@@ -107,3 +107,11 @@ msgstr "Lösenordet kommer att sparas i text, det är alltså inte krypterad."
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Testning"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Testläget är aktiverat. Kontrollera att dina inloggningsuppgifter för Crossrefs test-API är korrekta, eller stäng av testläget, och försök igen."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Kontrollera att dina Crossref-inloggningsuppgifter är korrekta och försök igen."

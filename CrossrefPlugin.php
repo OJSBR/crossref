@@ -66,6 +66,10 @@ class CrossrefPlugin extends GenericPlugin implements IDoiRegistrationAgency
             PluginRegistry::register('importexport', new CrossrefExportPlugin($this), $this->getPluginPath());
             $this->_exportPlugin = PluginRegistry::getPlugin('importexport', 'CrossrefExportPlugin');
 
+            // Always, as PKP's Crossref plugin does: a deposit queued as a job runs without a
+            // journal, and without these properties its batch id and messages would be dropped.
+            Hook::add('Schema::get::doi', [$this, 'addToSchema']);
+
             if ($this->getEnabled($mainContextId)) {
                 $this->_pluginInitialization();
             }
@@ -86,8 +90,8 @@ class CrossrefPlugin extends GenericPlugin implements IDoiRegistrationAgency
             $contextId = $this->getCurrentContextId();
             /** @var \PKP\context\ContextDAO $contextDao */
             $contextDao = Application::getContextDAO();
-            $context = $contextDao->getById($contextId);
-            if ($context->getData(Context::SETTING_CONFIGURED_REGISTRATION_AGENCY) === $this->getName()) {
+            $context = $contextId ? $contextDao->getById($contextId) : null;
+            if ($context && $context->getData(Context::SETTING_CONFIGURED_REGISTRATION_AGENCY) === $this->getName()) {
                 $context->setData(Context::SETTING_CONFIGURED_REGISTRATION_AGENCY, Context::SETTING_NO_REGISTRATION_AGENCY);
                 $contextDao->updateObject($context);
             }
@@ -102,8 +106,6 @@ class CrossrefPlugin extends GenericPlugin implements IDoiRegistrationAgency
         Hook::add('DoiSettingsForm::setEnabledRegistrationAgencies', [$this, 'addAsRegistrationAgencyOption']);
         Hook::add('DoiSetupSettingsForm::getObjectTypes', [$this, 'addAllowedObjectTypes']);
         Hook::add('Context::validate', [$this, 'validateAllowedPubObjectTypes']);
-        Hook::add('Schema::get::doi', [$this, 'addToSchema']);
-
         Hook::add('Doi::markRegistered', [$this, 'editMarkRegisteredParams']);
         Hook::add('DoiListPanel::setConfig', [$this, 'addRegistrationAgencyName']);
     }

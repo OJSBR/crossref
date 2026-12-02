@@ -82,3 +82,9 @@ msgstr "Veuillez noter que le mot de passe sera enregistré en plein texte et ne
 
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Test"
+
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Le mode test est activé. Vérifiez que vos identifiants de test de l'API Crossref sont exacts, ou désactivez le mode test, puis réessayez."
+
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Vérifiez que vos identifiants Crossref sont exacts, puis réessayez."

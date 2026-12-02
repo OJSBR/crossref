@@ -107,3 +107,11 @@ msgstr "გთხოვთ გაითვალისწინოთ, რომ
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "ტესტირება"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "სატესტო რეჟიმი ჩართულია. შეამოწმეთ Crossref-ის სატესტო API-ის მონაცემები ან გამორთეთ სატესტო რეჟიმი და სცადეთ თავიდან."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "შეამოწმეთ Crossref-ის მონაცემები და სცადეთ თავიდან."

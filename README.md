@@ -1,13 +1,18 @@
 # Crossref DOI plugin for OMP (Open Monograph Press)
 
 [![OMP](https://img.shields.io/badge/OMP-3.5-brightgreen)](https://pkp.sfu.ca/omp/)
-[![Version](https://img.shields.io/badge/version-1.0.0.8-blue)](version.xml)
+[![Version](https://img.shields.io/badge/version-5.0.0.0-blue)](version.xml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey)](LICENSE)
 
-**⬇️ Install package:** [OMP 3.5](https://github.com/OJSBR/crossref/releases/download/1.0.0.8/crossref-1.0.0.8.tar.gz) · [OMP 3.4](https://github.com/OJSBR/crossref/releases/download/1.0.0.8-omp3.4/crossref-1.0.0.8-omp3.4.tar.gz) — or browse all [Releases](../../releases).
+**⬇️ Install package:** [OMP 3.5](https://github.com/OJSBR/crossref/releases/download/5.0.0.0/crossref-5.0.0.0.tar.gz) · [OMP 3.4](https://github.com/OJSBR/crossref/releases/download/4.0.0.0/crossref-4.0.0.0.tar.gz) — or browse all [Releases](../../releases).
 
 Registers monograph and chapter DOIs with [Crossref](https://www.crossref.org/) and exports
 the corresponding Crossref *book deposit* XML (schema 5.3.1).
+
+> **Based on PKP's OJS Crossref plugin** by **Bozana Bokan, Juan Pablo Alperin and James
+> MacGregor** (© Simon Fraser University / John Willinsky, MIT License), adapted to the OMP DOI
+> framework and maintained by [OJSBR](https://ojsbr.com). See the
+> [Credits & authorship](#credits--authorship) section below.
 
 ## The problem
 
@@ -21,20 +26,23 @@ framework (`IDoiRegistrationAgency`), so DOIs are assigned and managed from
 **Settings → Distribution → DOIs** and deposited from the **DOIs** management page, exactly
 like in OJS.
 
-> **Based on PKP's OJS Crossref plugin** by **Bozana Bokan, Juan Pablo Alperin and James
-> MacGregor** (© Simon Fraser University / John Willinsky, MIT License), adapted to the OMP DOI
-> framework and maintained by [OJSBR](https://ojsbr.com). See the
-> [Credits & authorship](#credits--authorship) section below.
-
 ## Compatibility & branches
 
 | OMP version | Branch | Plugin release |
 |-------------|--------|----------------|
-| OMP 3.5.x   | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 1.0.0.8 |
-| OMP 3.4.x   | [`stable-3_4_0`](../../tree/stable-3_4_0) | 1.0.0.8-omp3.4 |
+| OMP 3.5.x   | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.0.0.0 |
+| OMP 3.4.x   | [`stable-3_4_0`](../../tree/stable-3_4_0) | 4.0.0.0 |
 
 Tested on OMP 3.5.0.5 and 3.4.0.10. The DOI registration-agency framework is shared by pkp-lib and has
 the same contract in OMP 3.4 and 3.5, so both branches share the same implementation.
+
+The first number of the version names the OMP line (4 = 3.4, 5 = 3.5): 5.0.0.0 and 4.0.0.0 follow
+1.0.0.8 and 1.0.0.8-omp3.4, so an installation that upgrades OMP is always offered the newer line.
+They also bring the plugin in line with PKP's Crossref plugin where it had moved on: a deposit with
+no answer from Crossref (DNS, timeout), a refused login or an answer that cannot be read ends in an
+error status with its message instead of leaving the DOIs "Submitted"; a deposit queued as a job
+keeps its batch id and messages; and the entry in *Tools > Import/Export* leads to the DOIs page
+instead of an empty page.
 
 > **Upgrade from 1.0.0.5 (1.0.0.4 on OMP 3.4).** A contributor name made only of blanks in the deposit locale produced
 > an empty `<surname>` and Crossref refused the whole deposit; long names could be cut in the
@@ -45,7 +53,7 @@ the same contract in OMP 3.4 and 3.5, so both branches share the same implementa
 
 ## Requirements
 
-- OMP **3.5.x**
+- OMP **3.5.x** (`stable-3_5_0`) or **3.4.x** (`stable-3_4_0`)
 - A Crossref member account (DOI prefix) and deposit credentials (username/password)
 
 ## What gets a DOI
@@ -156,16 +164,16 @@ Plugin **Crossref** para o **Open Monograph Press (OMP)**: registra DOIs de livr
 (monografias) e capítulos no [Crossref](https://www.crossref.org/) e exporta o XML de
 depósito de livro (schema 5.3.1).
 
+> **Baseado no plugin Crossref do OJS (PKP)** de **Bozana Bokan, Juan Pablo Alperin e James
+> MacGregor** (© Simon Fraser University / John Willinsky, licença MIT), adaptado ao framework de
+> DOI do OMP e mantido pela [OJSBR](https://ojsbr.com). Veja a seção
+> [Créditos e autoria](#créditos-e-autoria) abaixo.
+
 ### O problema
 
 O OMP 3.4/3.5 traz o framework de DOI, mas — diferente do OJS — **não** inclui um plugin de
 agência Crossref: a editora atribui DOIs e não tem como depositá-los. Este plugin preenche essa
 lacuna, integrando-se ao framework nativo (`IDoiRegistrationAgency`).
-
-> **Baseado no plugin Crossref do OJS (PKP)** de **Bozana Bokan, Juan Pablo Alperin e James
-> MacGregor** (© Simon Fraser University / John Willinsky, licença MIT), adaptado ao framework de
-> DOI do OMP e mantido pela [OJSBR](https://ojsbr.com). Veja a seção
-> [Créditos e autoria](#créditos-e-autoria) abaixo.
 
 > **Atualização a partir da 1.0.0.5 (1.0.0.4 no OMP 3.4).** Nome de contribuidor feito só de espaços no idioma do
 > depósito gerava `<surname>` vazio e o Crossref recusava o depósito inteiro; nomes longos podiam
@@ -178,8 +186,16 @@ lacuna, integrando-se ao framework nativo (`IDoiRegistrationAgency`).
 
 | Versão do OMP | Branch | Release do plugin |
 |---------------|--------|-------------------|
-| OMP 3.5.x     | [`stable-3_5_0`](../../tree/stable-3_5_0) *(padrão)* | 1.0.0.8 |
-| OMP 3.4.x     | [`stable-3_4_0`](../../tree/stable-3_4_0) | 1.0.0.8-omp3.4 |
+| OMP 3.5.x     | [`stable-3_5_0`](../../tree/stable-3_5_0) *(padrão)* | 5.0.0.0 |
+| OMP 3.4.x     | [`stable-3_4_0`](../../tree/stable-3_4_0) | 4.0.0.0 |
+
+O primeiro número da versão indica a linha do OMP (4 = 3.4, 5 = 3.5): a 5.0.0.0 e a 4.0.0.0 sucedem
+a 1.0.0.8 e a 1.0.0.8-omp3.4, para que uma instalação que atualize o OMP receba sempre a linha nova.
+Elas também alinham o plugin ao plugin Crossref da PKP onde ele avançou: depósito sem resposta da
+Crossref (DNS, tempo esgotado), login recusado ou resposta ilegível termina em status de erro com a
+mensagem, em vez de deixar os DOIs como "Submetido"; depósito pela fila guarda o lote e as
+mensagens; e o item em *Ferramentas > Importar/Exportar* leva à página de DOIs em vez de uma página
+vazia.
 
 ### O que recebe DOI
 

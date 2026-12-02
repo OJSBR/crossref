@@ -107,3 +107,11 @@ msgstr "لطفاً، لاحظ أن كلمة المرور سيتم حفظها ب�
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "قيد الاختبار"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "وضع الاختبار مُفعَّل. تحقّق من صحة بيانات اعتماد واجهة Crossref التجريبية أو عطّل وضع الاختبار، ثم أعد المحاولة."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "تحقّق من صحة بيانات اعتماد Crossref ثم أعد المحاولة."

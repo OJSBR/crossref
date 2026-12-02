@@ -107,3 +107,11 @@ msgstr "Kontuan izan pasahitza testu arrunt gisa gordeko dela, hau da, ez dago e
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Probak"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Proba modua aktibatuta dago. Egiaztatu Crossref-en proba-APIaren kredentzialak zuzenak direla, edo desaktibatu proba modua, eta saiatu berriro."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Egiaztatu Crossref-en kredentzialak zuzenak direla eta saiatu berriro."

@@ -107,3 +107,11 @@ msgstr "Merk: passordet blir lagret som ren tekst, dvs. ikke kryptert."
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Testing"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Testmodus er slått på. Kontroller at påloggingsopplysningene for Crossrefs test-API er riktige, eller slå av testmodus, og prøv igjen."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Kontroller at Crossref-påloggingsopplysningene er riktige, og prøv igjen."
