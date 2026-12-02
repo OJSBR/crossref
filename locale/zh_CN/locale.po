@@ -107,3 +107,11 @@ msgstr "请注意密码已纯文本的形式保存，如：不加密。"
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "测试"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "测试模式已启用。请检查 Crossref 测试 API 的凭据是否正确，或关闭测试模式，然后重试。"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "请检查 Crossref 凭据是否正确，然后重试。"

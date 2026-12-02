@@ -107,3 +107,11 @@ msgstr "توجه داشته باشید که رمز به صورت متن خام (
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "آزمایش"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "حالت آزمایشی فعال است. درستی اطلاعات ورود API آزمایشی Crossref را بررسی کنید یا حالت آزمایشی را غیرفعال کنید و دوباره تلاش کنید."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "درستی اطلاعات ورود Crossref را بررسی کنید و دوباره تلاش کنید."

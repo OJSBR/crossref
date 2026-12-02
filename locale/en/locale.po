@@ -82,3 +82,9 @@ msgstr "Please note that the password will be saved as plain text, i.e. not encr
 
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Testing"
+
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Test mode is enabled. Please check that your Crossref test API credentials are correct or disable test mode and try again."
+
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Please check that your Crossref credentials are correct and try again."

@@ -107,3 +107,11 @@ msgstr "Имајте предвид дека лозинката ќе биде з
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Тестирање"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Тест-режимот е вклучен. Проверете дали податоците за најава за тест API-то на Crossref се точни или исклучете го тест-режимот и обидете се повторно."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Проверете дали податоците за најава на Crossref се точни и обидете се повторно."

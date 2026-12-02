@@ -107,3 +107,11 @@ msgstr "Mohon diperhatikan bahwa katakunci akan disimpan dalam bentuk plain text
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Pengujian"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Mode uji aktif. Periksa apakah kredensial API uji Crossref sudah benar, atau nonaktifkan mode uji, lalu coba lagi."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Periksa apakah kredensial Crossref sudah benar, lalu coba lagi."

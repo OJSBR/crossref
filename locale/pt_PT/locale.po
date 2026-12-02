@@ -82,3 +82,9 @@ msgstr "Tenha em atenção que a senha será guardada como texto, não encriptad
 
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Testar"
+
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "O modo de teste está ativo. Verifique se as credenciais de teste da API da Crossref estão corretas, ou desative o modo de teste, e tente novamente."
+
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Verifique se as credenciais da Crossref estão corretas e tente novamente."

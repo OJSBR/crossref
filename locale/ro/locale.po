@@ -107,3 +107,11 @@ msgstr "Rețineți că parola va fi salvată ca text simplu, adică nu criptată
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Testare"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Modul de test este activat. Verificați dacă datele de autentificare pentru API-ul de test Crossref sunt corecte sau dezactivați modul de test și încercați din nou."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Verificați dacă datele de autentificare Crossref sunt corecte și încercați din nou."

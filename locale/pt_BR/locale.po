@@ -82,3 +82,9 @@ msgstr "Por favor, note que a senha será guardada como texto simples, isto é, 
 
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Testando"
+
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "O modo de teste está ativado. Confira se as credenciais de teste da API da Crossref estão corretas, ou desative o modo de teste, e tente novamente."
+
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Confira se as credenciais da Crossref estão corretas e tente novamente."

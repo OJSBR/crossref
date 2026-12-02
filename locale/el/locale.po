@@ -107,3 +107,11 @@ msgstr "Παρακαλούμε σημειώστε ότι ο κωδικός θα 
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Δοκιμαστικό"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Η δοκιμαστική λειτουργία είναι ενεργή. Ελέγξτε ότι τα διαπιστευτήρια του δοκιμαστικού API της Crossref είναι σωστά ή απενεργοποιήστε τη δοκιμαστική λειτουργία και δοκιμάστε ξανά."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Ελέγξτε ότι τα διαπιστευτήρια της Crossref είναι σωστά και δοκιμάστε ξανά."

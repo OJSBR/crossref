@@ -82,3 +82,9 @@ msgstr "La password verrà salvata come testo, non crittografata."
 
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Test"
+
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "La modalità di test è attiva. Verifica che le credenziali di test dell'API Crossref siano corrette, oppure disattiva la modalità di test, e riprova."
+
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Verifica che le credenziali Crossref siano corrette e riprova."

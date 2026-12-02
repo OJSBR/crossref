@@ -107,3 +107,11 @@ msgstr "Xin lưu ý rằng mật khẩu sẽ được lưu dưới dạng văn b
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Thử nghiệm"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Chế độ thử nghiệm đang bật. Hãy kiểm tra thông tin đăng nhập API thử nghiệm của Crossref hoặc tắt chế độ thử nghiệm, rồi thử lại."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Hãy kiểm tra thông tin đăng nhập Crossref, rồi thử lại."

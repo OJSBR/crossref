@@ -107,3 +107,11 @@ msgstr "Խնդրում ենք նկատի ունենալ, որ գաղտնաբառ
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Փորձարկում"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Փորձարկման ռեժիմը միացված է։ Ստուգեք Crossref-ի փորձարկման API-ի մուտքի տվյալների ճշտությունը կամ անջատեք փորձարկման ռեժիմը և նորից փորձեք։"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Ստուգեք Crossref-ի մուտքի տվյալների ճշտությունը և նորից փորձեք։"

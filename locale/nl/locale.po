@@ -82,3 +82,9 @@ msgstr "Merk op dat het wachtwoord als tekst wordt opgeslagen; niet versleuteld.
 
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "(Software of systeem) testen"
+
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "De testmodus is ingeschakeld. Controleer of uw inloggegevens voor de Crossref-test-API juist zijn, of schakel de testmodus uit, en probeer het opnieuw."
+
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Controleer of uw Crossref-inloggegevens juist zijn en probeer het opnieuw."

@@ -107,3 +107,11 @@ msgstr "Bemærk: Adgangskoden gemmes i klartekst dvs. ikke-krypteret."
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Tester"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Testtilstand er slået til. Kontrollér, at dine loginoplysninger til Crossrefs test-API er korrekte, eller slå testtilstand fra, og prøv igen."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Kontrollér, at dine Crossref-loginoplysninger er korrekte, og prøv igen."

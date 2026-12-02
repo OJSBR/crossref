@@ -107,3 +107,11 @@ msgstr "Hasło zostanie zapisane w postaci tekstu, nie zostanie zaszyfrowane."
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Testowanie"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Tryb testowy jest włączony. Sprawdź, czy dane logowania do testowego API Crossref są poprawne, lub wyłącz tryb testowy i spróbuj ponownie."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Sprawdź, czy dane logowania do Crossref są poprawne, i spróbuj ponownie."

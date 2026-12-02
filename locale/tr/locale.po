@@ -107,3 +107,11 @@ msgstr "Şifrenin düz metin olarak, yani şifrelenmemiş olarak kaydedileceğin
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Test"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Test modu etkin. Crossref test API kimlik bilgilerinizin doğru olduğunu kontrol edin veya test modunu kapatın ve yeniden deneyin."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Crossref kimlik bilgilerinizin doğru olduğunu kontrol edin ve yeniden deneyin."

@@ -82,3 +82,9 @@ msgstr "Bitte beachten Sie, dass das Passwort im Klartext, d.h. unverschlüsselt
 
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Testen"
+
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "Der Testmodus ist aktiviert. Bitte prüfen Sie, ob Ihre Zugangsdaten für die Crossref-Test-API korrekt sind, oder deaktivieren Sie den Testmodus, und versuchen Sie es erneut."
+
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Bitte prüfen Sie, ob Ihre Crossref-Zugangsdaten korrekt sind, und versuchen Sie es erneut."

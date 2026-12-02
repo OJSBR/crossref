@@ -107,3 +107,11 @@ msgstr "Felhívjuk a figyelmét, hogy a jelszó sima szövegként lesz mentve, a
 #, fuzzy
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Tesztelés"
+
+#, fuzzy
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "A tesztmód be van kapcsolva. Ellenőrizze, hogy a Crossref teszt API hitelesítő adatai helyesek-e, vagy kapcsolja ki a tesztmódot, majd próbálja újra."
+
+#, fuzzy
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Ellenőrizze, hogy a Crossref hitelesítő adatai helyesek-e, majd próbálja újra."

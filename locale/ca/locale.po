@@ -82,3 +82,9 @@ msgstr "Heu de tenir en compte que la contrasenya serà guardada en text sense f
 
 msgid "plugins.importexport.common.settings.form.testMode.label"
 msgstr "Proves"
+
+msgid "plugins.importexport.crossref.settings.form.testModeActive"
+msgstr "El mode de prova està activat. Comproveu que les credencials de prova de l'API de Crossref siguin correctes, o desactiveu el mode de prova, i torneu-ho a provar."
+
+msgid "plugins.importexport.crossref.export.error.unauthorized"
+msgstr "Comproveu que les credencials de Crossref siguin correctes i torneu-ho a provar."
