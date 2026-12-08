@@ -221,6 +221,12 @@ class MonographCrossrefXmlFilter extends NativeExportFilter
         }
         $bookMetadataNode->appendChild($publisherNode);
 
+        // Crossref Access Indicators expose the structured OMP licence (for example,
+        // a Creative Commons URL) as machine-readable deposit metadata.
+        if ($licenseNode = $this->createLicenseNode($doc, $publication->getData('licenseUrl'))) {
+            $bookMetadataNode->appendChild($licenseNode);
+        }
+
         // 6. doi_data for the monograph (only when the monograph has a DOI and the type is enabled)
         if ($context->isDoiTypeEnabled(Repo::doi()::TYPE_PUBLICATION) && $publication->getDoi()) {
             $request = Application::get()->getRequest();
@@ -597,6 +603,38 @@ class MonographCrossrefXmlFilter extends NativeExportFilter
         return $doiDataNode;
     }
 
+    /**
+     * Create a Crossref Access Indicators licence node, or null when the
+     * publication has no structured licence URL.
+     *
+     * The `licenseUrl` setting is managed by OMP's publication metadata form;
+     * licence text occurring only in an abstract must not be interpreted here.
+     *
+     * @param \DOMDocument $doc
+     * @param string|null $licenseUrl
+     *
+     * @return \DOMElement|null
+     */
+    public function createLicenseNode($doc, $licenseUrl)
+    {
+        $licenseUrl = trim((string) $licenseUrl);
+        if ($licenseUrl === '') {
+            return null;
+        }
+
+        $accessIndicatorsNamespace = 'http://www.crossref.org/AccessIndicators.xsd';
+        $programNode = $doc->createElementNS($accessIndicatorsNamespace, 'ai:program');
+        $licenseRefNode = $doc->createElementNS(
+            $accessIndicatorsNamespace,
+            'ai:license_ref',
+            htmlspecialchars($licenseUrl, ENT_COMPAT, 'UTF-8')
+        );
+        $licenseRefNode->setAttribute('applies_to', 'vor');
+        $programNode->appendChild($licenseRefNode);
+
+        return $programNode;
+    }
+
     //
     // Helpers
     //
@@ -623,3 +661,4 @@ class MonographCrossrefXmlFilter extends NativeExportFilter
         return $dispatcher;
     }
 }
+
